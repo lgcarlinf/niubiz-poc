@@ -1,15 +1,13 @@
-require('dotenv').config();
-
-const express = require('express');
-const path = require('path');
+import 'dotenv/config';
+import express, { Request, Response } from 'express';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT ?? 3000;
 
 app.use(express.json());
 app.use(express.static(__dirname));
 
-const getAccessToken = async () => {
+const getAccessToken = async (): Promise<string> => {
     const credentials = Buffer.from(
         `${process.env.NIUBIZ_USER}:${process.env.NIUBIZ_PASSWORD}`
     ).toString('base64');
@@ -26,17 +24,17 @@ const getAccessToken = async () => {
     return res.text();
 };
 
-const getClientIp = async () => {
+const getClientIp = async (): Promise<string> => {
     try {
         const res = await fetch('https://api.ipify.org?format=json');
-        const data = await res.json();
+        const data = await res.json() as { ip: string };
         return data.ip;
     } catch {
         return '';
     }
 };
 
-app.post('/api/session', async (req, res) => {
+app.post('/api/session', async (_req: Request, res: Response) => {
     try {
         const accessToken = await getAccessToken();
         const clientIp = await getClientIp();
@@ -76,11 +74,12 @@ app.post('/api/session', async (req, res) => {
 
         if (!sessionRes.ok) throw new Error(`Session request failed: ${sessionRes.status} ${sessionRes.statusText}`);
 
-        const data = await sessionRes.json();
+        const data = await sessionRes.json() as { sessionKey: string };
         res.json({ sessionKey: data.sessionKey, merchantId });
     } catch (error) {
-        console.error('Error en /api/session:', error.message);
-        res.status(500).json({ error: error.message });
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        console.error('Error en /api/session:', message);
+        res.status(500).json({ error: message });
     }
 });
 
