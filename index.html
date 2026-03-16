@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://pocpaymentserve.s3.amazonaws.com/payform.min.css">
+    <title>Pago con Niubiz</title>
+</head>
+<body>
+    <div class="payment-container">
+        <h2>Datos de pago</h2>
+        <!-- Caso de uso: Controles independientes -->
+        <form id="payment-form">
+            <div class="field-group">
+                <label>Número de tarjeta</label>
+                <div id="txtNumeroTarjeta"></div>
+            </div>
+            <div class="field-group">
+                <label>Fecha de vencimiento</label>
+                <div id="txtFechaVencimiento"></div>
+            </div>
+            <div class="field-group">
+                <label>CVC</label>
+                <div id="txtCvv"></div>
+            </div>
+            <div id="error-message" class="error-message"></div>
+            <button type="submit" id="pay-button">Pagar</button>
+        </form>
+    </div>
+
+    <script src="https://pocpaymentserve.s3.amazonaws.com/payform.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
